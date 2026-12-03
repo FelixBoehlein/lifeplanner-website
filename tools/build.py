@@ -25,42 +25,29 @@ UPDATED_EN = 'December 3, 2026'
 PAGES = [
     ('index.html', 'start.de.html', 'lifeplanner', 'de', 'start'),
     ('datenschutz/index.html', 'privacy.de.html', 'Datenschutzerklärung', 'de', 'privacy'),
-    ('support/index.html', 'support.de.html', 'Support & Kontakt', 'de', 'support'),
-    ('beta/index.html', 'beta.de.html', 'Beta-Teilnahme', 'de', 'beta'),
-    ('konto-loeschen/index.html', 'deletion.de.html', 'Kontolöschung', 'de', 'deletion'),
-    ('impressum/index.html', 'imprint.de.html', 'Impressum', 'de', 'imprint'),
     ('en/index.html', 'start.en.html', 'lifeplanner', 'en', 'start'),
     ('en/privacy/index.html', 'privacy.en.html', 'Privacy Policy', 'en', 'privacy'),
-    ('en/support/index.html', 'support.en.html', 'Support & Contact', 'en', 'support'),
-    ('en/beta/index.html', 'beta.en.html', 'Beta Testing', 'en', 'beta'),
-    ('en/account-deletion/index.html', 'deletion.en.html', 'Account Deletion', 'en', 'deletion'),
     ('404.html', 'notfound.html', 'Seite nicht gefunden', 'de', None),
 ]
 
 LINKS = {
-    'de': {'start': 'index.html', 'beta': 'beta/', 'support': 'support/',
-           'privacy': 'datenschutz/', 'deletion': 'konto-loeschen/', 'imprint': 'impressum/',
-           'other': 'en/'},
-    'en': {'start': 'en/', 'beta': 'en/beta/', 'support': 'en/support/',
-           'privacy': 'en/privacy/', 'deletion': 'en/account-deletion/', 'imprint': 'impressum/',
-           'other': 'index.html'},
+    'de': {'start': 'index.html', 'privacy': 'datenschutz/', 'other': 'en/'},
+    'en': {'start': 'en/', 'privacy': 'en/privacy/', 'other': 'index.html'},
 }
 LABELS = {
-    'de': {'start': 'Start', 'beta': 'Beta', 'support': 'Support', 'privacy': 'Datenschutz',
-           'deletion': 'Kontolöschung', 'imprint': 'Impressum', 'other': 'English',
+    'de': {'start': 'Start', 'privacy': 'Datenschutz', 'other': 'English',
            'skip': 'Zum Inhalt springen', 'nav': 'Hauptnavigation', 'footer': 'Rechtliches',
            'draft': 'Entwurf – noch nicht veröffentlicht. Markierte Angaben fehlen noch und '
                     'werden vor der Veröffentlichung ergänzt.',
            'note': 'Diese Webseite setzt keine Cookies, lädt keine externen Inhalte und verwendet '
-                   'keine Analyse-Werkzeuge. Zum Hosting siehe Datenschutzerklärung.',
+                   'keine Analyse-Werkzeuge.',
            'updated': 'Stand: ' + UPDATED},
-    'en': {'start': 'Home', 'beta': 'Beta', 'support': 'Support', 'privacy': 'Privacy',
-           'deletion': 'Account deletion', 'imprint': 'Legal notice (German)', 'other': 'Deutsch',
+    'en': {'start': 'Home', 'privacy': 'Privacy', 'other': 'Deutsch',
            'skip': 'Skip to content', 'nav': 'Main navigation', 'footer': 'Legal',
            'draft': 'Draft – not yet published. Highlighted details are still missing and '
                     'will be completed before publication.',
            'note': 'This website sets no cookies, loads no external content and uses no '
-                   'analytics. See the privacy policy for hosting details.',
+                   'analytics.',
            'updated': 'Last updated: ' + UPDATED_EN},
 }
 TODO = re.compile(r'\{\{todo:([^}]+)\}\}')
@@ -80,10 +67,10 @@ def render(out, fragment, title, lang, key):
     nav = '\n'.join(
         '        <li><a href="%s"%s>%s</a></li>' % (
             href(name), ' aria-current="page"' if name == key else '', labels[name])
-        for name in ('start', 'beta', 'support', 'privacy', 'other'))
+        for name in ('start', 'privacy', 'other'))
     footer = '\n'.join(
         '        <li><a href="%s">%s</a></li>' % (href(name), labels[name])
-        for name in ('privacy', 'deletion', 'support', 'imprint', 'other'))
+        for name in ('privacy', 'other'))
     draft = ('    <p class="draft" role="note">%s</p>\n' % labels['draft']) if DRAFT else ''
     page_title = title if title == 'lifeplanner' else title + ' – lifeplanner'
     robots = '  <meta name="robots" content="noindex">\n' if DRAFT else ''

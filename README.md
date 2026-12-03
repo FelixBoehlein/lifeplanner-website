@@ -1,8 +1,9 @@
 # lifeplanner website
 
-Static public website for the lifeplanner beta: start page, privacy policy
-(German and English), support, beta information, account deletion and legal
-notice. Served by GitHub Pages from the repository root of `main`.
+Minimal public website for the privately used lifeplanner app: a short start
+page and the privacy policy (German and English) that external TestFlight
+testing needs. Served by GitHub Pages from the repository root of `main`.
+No postal address and no server details are published.
 
 - No JavaScript, cookies, analytics or external resources.
 - Self-hosted fonts (Figtree, Cormorant Garamond, SIL OFL 1.1; see
@@ -22,5 +23,4 @@ python3 tools/build.py --check  # verify the committed output
 draft banner and sets `noindex`. Set it to `False` only after every
 placeholder is filled in; the build then refuses pages with placeholders.
 
-The app links to `datenschutz/`, `en/privacy/`, `support/`, `beta/` and
-`konto-loeschen/`. Keep these paths stable.
+The app links to `datenschutz/` and `en/privacy/`. Keep these paths stable.
