@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content'
 # Keep True until the owner approved the texts and personal details.
-DRAFT = True
+DRAFT = False
 UPDATED = '3. Dezember 2026'
 UPDATED_EN = 'December 3, 2026'
 
