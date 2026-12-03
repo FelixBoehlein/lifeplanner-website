@@ -1,0 +1,179 @@
+/* lifeplanner website – botanical forest green. Tokens mirror the app's
+   lib/app/design/lp_colors.dart. Fonts are self-hosted (SIL OFL 1.1). */
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/Figtree-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/Figtree-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/CormorantGaramond-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #F6F3EC;
+  --surface: #FFFFFF;
+  --surface2: #EFEBE2;
+  --text: #1F2A24;
+  --text2: #3B4540;
+  --muted: #626B65;
+  --line: #E2DDD2;
+  --primary: #2F4F42;
+  --on-primary: #FFFFFF;
+  --primary-soft: #E3E8E2;
+  --gold: #C9B98F;
+  --warn: #A5654A;
+  --warn-soft: #F5E8E1;
+  --header: #1E2F28;
+  --header-text: #F6F3EC;
+  --header-muted: #C6CFC9;
+  --radius: 14px;
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111915;
+    --surface: #18221D;
+    --surface2: #1F2B25;
+    --text: #ECE7DB;
+    --text2: #CDD4CE;
+    --muted: #9AA69F;
+    --line: #2A3731;
+    --primary: #C9B98F;
+    --on-primary: #16201B;
+    --primary-soft: #26342D;
+    --gold: #D3C39B;
+    --warn: #D9967A;
+    --warn-soft: #33251F;
+    --header: #0C1310;
+    --header-text: #EFEADF;
+    --header-muted: #B9C4BD;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--sans);
+}
+a { color: var(--primary); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 2; background: var(--surface); padding: 8px 12px; }
+
+header.site {
+  background: var(--header);
+  color: var(--header-text);
+}
+header.site .inner, main, footer.site .inner {
+  width: min(100% - 32px, 760px);
+  margin-inline: auto;
+}
+header.site .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 18px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--header-text);
+  text-decoration: none;
+  font: 600 1.75rem/1 var(--serif);
+  letter-spacing: 0.01em;
+}
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+nav.main ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
+nav.main a { color: var(--header-muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+nav.main a:hover, nav.main a[aria-current="page"] { color: var(--header-text); text-decoration: underline; }
+
+main { padding: 40px 0 56px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; color: var(--text); }
+h1 { font-size: clamp(2.3rem, 6vw, 3.2rem); margin: 0 0 12px; }
+h2 { font-size: 1.75rem; margin: 40px 0 8px; }
+h3 { font-size: 1.35rem; margin: 28px 0 4px; }
+p, ul, ol, table { margin: 0 0 16px; }
+li { margin-bottom: 6px; }
+.lead { font-size: 1.2rem; color: var(--text2); }
+.muted { color: var(--muted); font-size: 0.95rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 0 0 16px;
+}
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 24px 0; }
+.grid .card { margin: 0; }
+.grid .card h3 { margin-top: 0; }
+.button {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.draft {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 0.95rem;
+}
+mark.todo {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px dashed var(--warn);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.table-wrap { overflow-x: auto; margin: 0 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: var(--surface); }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--surface2); font-weight: 600; }
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; margin: 0 0 12px; }
+summary { cursor: pointer; font-weight: 600; }
+
+footer.site { border-top: 1px solid var(--line); background: var(--surface2); }
+footer.site .inner { padding: 24px 0 32px; font-size: 0.92rem; color: var(--muted); }
+footer.site ul { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; list-style: none; margin: 0 0 8px; }
+
+@media (max-width: 520px) {
+  body { font-size: 1rem; }
+  main { padding-top: 28px; }
+  .brand { font-size: 1.5rem; }
+  .brand img { width: 34px; height: 34px; }
+  th, td { padding: 8px; }
+}
+@media print {
+  header.site, footer.site, .skip { display: none; }
+  body { background: #fff; color: #000; }
+}

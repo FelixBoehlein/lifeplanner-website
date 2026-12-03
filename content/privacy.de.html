@@ -1,0 +1,105 @@
+    <h1>Datenschutzerklärung</h1>
+    <p class="lead">Diese Erklärung beschreibt, welche personenbezogenen Daten bei der Nutzung der App lifeplanner (iPhone und Mac), des lifeplanner-Servers und dieser Webseite verarbeitet werden.</p>
+    <p class="muted">Sie gilt für die Beta-Phase über Apple TestFlight. Eine englische Fassung findest du unter <a href="{{root}}en/privacy/">Privacy Policy</a>. Bei Abweichungen gilt die deutsche Fassung.</p>
+
+    <h2 id="verantwortlicher">1. Verantwortlicher</h2>
+    <p>{{todo:Vor- und Nachname}}<br>{{todo:Straße und Hausnummer bzw. ladungsfähige Anschrift}}<br>{{todo:PLZ und Ort}}<br>E-Mail: {{todo:Kontakt-E-Mail-Adresse}}</p>
+    <p>lifeplanner ist ein privates, nicht-kommerzielles Projekt einer Einzelperson. Ein Datenschutzbeauftragter ist nicht benannt. {{todo:Bestätigen, dass keine Benennungspflicht besteht}}</p>
+
+    <h2 id="ueberblick">2. Überblick</h2>
+    <ul>
+      <li>Die App ist <strong>ohne Konto vollständig lokal</strong> nutzbar. Dann werden keine Inhalte an den lifeplanner-Server übertragen.</li>
+      <li>Mit einem <strong>persönlich eingerichteten Konto</strong> werden deine Einträge über HTTPS mit dem lifeplanner-Server synchronisiert. Dort liegen sie <strong>nicht Ende-zu-Ende-verschlüsselt</strong>. Der Verantwortliche kann als Serverbetreiber technisch auf die Inhalte zugreifen.</li>
+      <li>Die App enthält <strong>keine Werbung</strong> und <strong>keine Analyse-, Tracking- oder Absturzberichts-Bibliotheken</strong> Dritter. Absturzberichte und Feedback, die du über TestFlight sendest, verarbeitet Apple (siehe Abschnitt 9).</li>
+      <li>Konten werden nur individuell vom Verantwortlichen eingerichtet. Eine öffentliche Registrierung gibt es nicht.</li>
+    </ul>
+
+    <h2 id="lokal">3. Daten auf deinem Gerät</h2>
+    <p>Folgende Daten speichert die App im geschützten App-Container auf deinem iPhone oder Mac:</p>
+    <ul>
+      <li>deine Einträge: Aufgaben, Routinen und Wochenziele mit Zeitplänen, Erledigungen, Unteraufgaben und Pausen, Erinnerungen, Notizen, Kategorien und Merkzettel,</li>
+      <li>Einstellungen, zum Beispiel Darstellung und ein optionaler Name für die Begrüßung (dieser Name bleibt auf dem Gerät),</li>
+      <li>technische Synchronisationsdaten wie Zuordnung zu Server und Konto, Abgleichsstände und zurückgestellte Konfliktfassungen,</li>
+      <li>eine lokale Sicherungskopie der Datenbank, die vor der ersten Synchronisierung angelegt wird,</li>
+      <li>bei angemeldetem Konto ein Sitzungs-Token im Apple-Schlüsselbund. Dein Passwort speichert die App nicht. Der Eintrag wird nicht über den iCloud-Schlüsselbund synchronisiert.</li>
+    </ul>
+    <p>Diese Speicherung ist für die von dir gewünschte Funktion der App unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Die Daten bleiben gespeichert, bis du sie in der App löschst oder die App entfernst. Auf dem iPhone entfernt das Löschen der App ihre Daten. Auf dem Mac bleiben die Daten nach dem Entfernen der App im Ordner <code>~/Library/Containers/com.boeh.lifeplanner</code>, bis du ihn löschst. Lokale Sicherungskopien werden nicht automatisch gelöscht. Sie liegen im selben Container.</p>
+
+    <h2 id="konto">4. Benutzerkonto</h2>
+    <p>Für die Synchronisierung richtet der Verantwortliche auf Anfrage ein Konto ein. Dabei verarbeitet der Server:</p>
+    <ul>
+      <li>E-Mail-Adresse (Anmeldename),</li>
+      <li>Passwort, gespeichert nur als kryptografischer Hash, nicht im Klartext,</li>
+      <li>optional einen Anzeigenamen, falls bei der Einrichtung vergeben,</li>
+      <li>eine interne Konto-ID sowie Zeitpunkte der Erstellung und letzten Änderung.</li>
+    </ul>
+    <p>Für die Einrichtung übermittelst du deine E-Mail-Adresse dem Verantwortlichen, zum Beispiel per E-Mail oder persönlich. Das Anfangspasswort sollte auf einem sicheren Weg übergeben werden {{todo:Verfahren zur Passwortübergabe festlegen}}.</p>
+
+    <h2 id="sync">5. Synchronisierung</h2>
+    <p>Bei angemeldetem und eingerichtetem Abgleich überträgt die App den Inhalt aller unter Abschnitt 3 genannten Einträge an den lifeplanner-Server und lädt Änderungen anderer Geräte desselben Kontos herunter. Übertragen werden auch technische Angaben je Eintrag, zum Beispiel eine zufällige Kennung, Änderungszeitpunkte und Löschmarkierungen. Für schnelle Aktualisierungen hält die App bei geöffneter App eine verschlüsselte Verbindung zum Server, über die nur Hinweise auf Änderungen gesendet werden.</p>
+    <p><strong>Gelöschte Einträge:</strong> Damit andere Geräte eine Löschung übernehmen, bleibt ein gelöschter Eintrag als Löschmarkierung auf dem Server bestehen. Diese Markierung enthält derzeit noch den letzten Inhalt des Eintrags. Er wird erst mit der Löschung des Kontos oder auf gesonderte Anfrage endgültig entfernt (siehe Abschnitt 12).</p>
+    <p>Jedes Konto sieht serverseitig nur seine eigenen Einträge. Andere Nutzerinnen und Nutzer haben keinen Zugriff darauf.</p>
+
+    <h2 id="server">6. Server, Hosting und Protokolle</h2>
+    <p>Der lifeplanner-Server (PocketBase hinter einem Caddy-Webserver) läuft auf einem virtuellen Server der {{todo:Contabo GmbH – Firmierung und Anschrift laut Vertrag bestätigen}}. Standort des Rechenzentrums: {{todo:Rechenzentrumsstandort laut Contabo-Kundenkonto}}. Der Hosting-Anbieter verarbeitet die Daten als Auftragsverarbeiter {{todo:Status des Auftragsverarbeitungsvertrags nach Art. 28 DSGVO mit Contabo}}.</p>
+    <p>Beim Zugriff auf den Server fallen folgende Protokolle an:</p>
+    <ul>
+      <li><strong>Anfrageprotokolle des Servers:</strong> Zeitpunkt, angefragte Adresse, Methode, Statuscode, Dauer und Kennung der App-/Systemversion (User-Agent). IP-Adressen und Konto-IDs werden darin <strong>nicht</strong> gespeichert. Löschung automatisch nach 7 Tagen.</li>
+      <li><strong>Protokolle des Webservers (Caddy):</strong> technische Betriebs- und Fehlerereignisse. Sie können die IP-Adresse des zugreifenden Geräts enthalten. Sie werden nach Größe rotiert. Eine feste Höchstdauer ist derzeit nicht festgelegt {{todo:Speicherdauer festlegen bzw. IP-Protokollierung abschalten}}.</li>
+      <li><strong>Missbrauchsschutz:</strong> Zur Begrenzung von Anfragen hält der Server IP-Adressen kurzzeitig im Arbeitsspeicher, ohne sie dauerhaft zu speichern.</li>
+    </ul>
+    <p>Die Verbindung ist mit TLS verschlüsselt. Das Zertifikat stammt von Let's Encrypt. Dabei werden keine Daten der Nutzerinnen und Nutzer an Let's Encrypt übermittelt.</p>
+
+    <h2 id="backups">7. Sicherungen</h2>
+    <p>Zum Schutz vor Datenverlust erstellt der Verantwortliche Sicherungen der gesamten Serverdatenbank. Sie enthalten Konten und Einträge aller Nutzerinnen und Nutzer. Die Sicherungen liegen zugriffsgeschützt auf demselben Server und als Kopie auf einem privaten Rechner des Verantwortlichen {{todo:Verschlüsselung der privaten Kopie bestätigen}}. Daten, die gelöscht wurden, bleiben in älteren Sicherungen enthalten, bis diese gelöscht werden. Aufbewahrungsdauer: {{todo:Frist für Sicherungen festlegen, z. B. 30 Tage}}.</p>
+
+    <h2 id="benachrichtigungen">8. Benachrichtigungen</h2>
+    <p>Erinnerungen werden als lokale Mitteilungen vom Betriebssystem deines Geräts angezeigt, nachdem du dies erlaubt hast. Es gibt keine Push-Benachrichtigungen über einen Server. Die App übermittelt dafür keine Daten an den lifeplanner-Server oder an Apple. Titel von Einträgen können je nach deinen Geräteeinstellungen auf dem Sperrbildschirm sichtbar sein.</p>
+
+    <h2 id="testflight">9. Apple TestFlight</h2>
+    <p>Die Beta wird über Apple TestFlight verteilt. Dafür lädt der Verantwortliche dich mit deiner E-Mail-Adresse in App Store Connect ein. Apple stellt dem Verantwortlichen im Rahmen von TestFlight unter anderem folgende Angaben bereit: Name und E-Mail-Adresse aus der Einladung, Einladungs- und Installationsstatus, installierte Build-Version, Gerätemodell und Systemversion, Anzahl der Sitzungen, Absturzberichte sowie Feedback und Bildschirmfotos, die du aktiv über TestFlight sendest. Apple verarbeitet diese Daten auch in eigener Verantwortung. Es gelten die <a href="https://www.apple.com/de/legal/privacy/" rel="noreferrer">Datenschutzrichtlinie von Apple</a> und die <a href="https://www.apple.com/legal/internet-services/itunes/testflight/sren/terms.html" rel="noreferrer">TestFlight-Bedingungen</a>. Du kannst die Beta jederzeit in der TestFlight-App verlassen.</p>
+
+    <h2 id="webseite">10. Diese Webseite</h2>
+    <p>Diese Webseite wird über GitHub Pages der GitHub, Inc. (USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten wie deine IP-Adresse, um die Seite auszuliefern und abzusichern (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Datenschutzerklärung von GitHub</a>). Die Seite selbst setzt keine Cookies, lädt keine Schriften oder Inhalte von Dritten und verwendet keine Analyse-Werkzeuge. {{todo:Rechtsgrundlage der Übermittlung in die USA prüfen, z. B. EU-U.S. Data Privacy Framework}}</p>
+
+    <h2 id="kontakt">11. Kontakt und Support</h2>
+    <p>Wenn du dich per E-Mail meldest, verarbeitet der Verantwortliche deine E-Mail-Adresse und den Inhalt deiner Nachricht, um dein Anliegen zu bearbeiten. Speicherdauer: {{todo:Frist für Support-E-Mails festlegen}}.</p>
+
+    <h2 id="rechtsgrundlagen">12. Zwecke, Rechtsgrundlagen und Speicherdauer</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Verarbeitung</th><th>Rechtsgrundlage</th><th>Speicherdauer</th></tr></thead>
+        <tbody>
+          <tr><td>Konto und Synchronisierung deiner Einträge</td><td>Art. 6 Abs. 1 lit. b DSGVO (Nutzungsverhältnis) {{todo:rechtlich bestätigen}}</td><td>bis zur Löschung des Kontos</td></tr>
+          <tr><td>Löschmarkierungen gelöschter Einträge</td><td>Art. 6 Abs. 1 lit. b DSGVO</td><td>bis zur Löschung des Kontos oder auf Anfrage</td></tr>
+          <tr><td>Anfrageprotokolle des Servers</td><td>Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an sicherem und stabilem Betrieb</td><td>7 Tage</td></tr>
+          <tr><td>Webserver-Protokolle mit IP-Adressen</td><td>Art. 6 Abs. 1 lit. f DSGVO, Sicherheit und Fehlerbehebung</td><td>{{todo:festlegen}}</td></tr>
+          <tr><td>Sicherungen</td><td>Art. 6 Abs. 1 lit. f DSGVO, Schutz vor Datenverlust</td><td>{{todo:festlegen}}</td></tr>
+          <tr><td>TestFlight-Einladung und -Verwaltung</td><td>Art. 6 Abs. 1 lit. b DSGVO {{todo:rechtlich bestätigen}}</td><td>bis zum Ende deiner Beta-Teilnahme</td></tr>
+          <tr><td>Support-Anfragen</td><td>Art. 6 Abs. 1 lit. b bzw. f DSGVO</td><td>{{todo:festlegen}}</td></tr>
+          <tr><td>Speicherung auf deinem Gerät</td><td>§ 25 Abs. 2 Nr. 2 TDDDG</td><td>bis du sie löschst</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Eine Einwilligung wird für keine dieser Verarbeitungen eingeholt. Die Bereitstellung deiner Daten ist freiwillig. Ohne Konto ist die App lokal vollständig nutzbar. Ohne Konto ist nur die Synchronisierung nicht möglich. Es findet keine automatisierte Entscheidungsfindung oder Profilbildung im Sinne von Art. 22 DSGVO statt.</p>
+
+    <h2 id="sensibel">13. Sensible Inhalte</h2>
+    <p>Notizen, Aufgaben und Erinnerungen sind frei formulierbar. Die App fragt keine besonderen Kategorien personenbezogener Daten wie Gesundheitsdaten ab. Wenn du solche Inhalte selbst einträgst und synchronisierst, werden sie wie alle anderen Einträge auf dem Server gespeichert und sind dort nicht Ende-zu-Ende-verschlüsselt. Bitte überlege, ob du sehr sensible Informationen nur lokal ohne Konto speichern möchtest. {{todo:Rechtliche Bewertung nach Art. 9 DSGVO}}</p>
+
+    <h2 id="empfaenger">14. Empfänger und Drittländer</h2>
+    <ul>
+      <li>Hosting-Anbieter des Servers als Auftragsverarbeiter (Abschnitt 6).</li>
+      <li>Apple im Rahmen von TestFlight (Abschnitt 9). Apple kann Daten auch in den USA verarbeiten.</li>
+      <li>GitHub für diese Webseite (Abschnitt 10), mit Sitz in den USA.</li>
+    </ul>
+    <p>Deine Daten werden nicht verkauft und nicht zu Werbezwecken weitergegeben. Darüber hinaus gibt der Verantwortliche Daten nur weiter, wenn er gesetzlich dazu verpflichtet ist. {{todo:Garantien für Drittlandübermittlungen prüfen und benennen}}</p>
+
+    <h2 id="sicherheit">15. Datensicherheit</h2>
+    <p>Technische Maßnahmen umfassen unter anderem: TLS-verschlüsselte Übertragung, Passwort-Hashing, Zugriffsregeln, nach denen jedes Konto nur eigene Einträge lesen und schreiben kann, Anfragebegrenzung, eine eng begrenzte Firewall-Freigabe, kein öffentlich erreichbarer Verwaltungszugang sowie die Speicherung von Sitzungen im Apple-Schlüsselbund. Die Inhalte auf dem Server sind nicht Ende-zu-Ende-verschlüsselt. Eine absolute Sicherheit kann kein System garantieren.</p>
+
+    <h2 id="rechte">16. Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine Datenkopie erhältst du auf Anfrage als maschinenlesbare JSON-Datei. Wie du dein Konto löschen lassen kannst, steht unter <a href="{{root}}konto-loeschen/">Kontolöschung</a>. Anfragen richtest du an die Kontaktadresse in Abschnitt 1. Sie werden in der Regel innerhalb eines Monats beantwortet (Art. 12 Abs. 3 DSGVO).</p>
+    <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), insbesondere in dem Mitgliedstaat deines Aufenthaltsorts. Für den Verantwortlichen zuständig ist {{todo:zuständige Landesdatenschutzbehörde nach Wohnsitz des Verantwortlichen}}.</p>
+
+    <h2 id="aenderungen">17. Änderungen</h2>
+    <p>Diese Erklärung wird angepasst, wenn sich die App, der Server oder die Rechtslage ändern. Wesentliche Änderungen werden Beta-Teilnehmenden vorab mitgeteilt {{todo:Mitteilungsweg festlegen}}.</p>

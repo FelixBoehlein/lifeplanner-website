@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy – lifeplanner</title>
+  <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site">
+    <div class="inner">
+      <a class="brand" href="../../en/"><img src="../../assets/logo.svg" alt="" width="40" height="40">lifeplanner</a>
+      <nav class="main" aria-label="Main navigation">
+        <ul>
+        <li><a href="../../en/">Home</a></li>
+        <li><a href="../../en/beta/">Beta</a></li>
+        <li><a href="../../en/support/">Support</a></li>
+        <li><a href="../../en/privacy/" aria-current="page">Privacy</a></li>
+        <li><a href="../../index.html">Deutsch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <p class="draft" role="note">Draft – not yet published. Highlighted details are still missing and will be completed before publication.</p>
+    <h1>Privacy Policy</h1>
+    <p class="lead">This policy describes which personal data is processed when you use the lifeplanner app (iPhone and Mac), the lifeplanner server and this website.</p>
+    <p class="muted">It applies to the beta phase via Apple TestFlight. The German version is available as <a href="../../datenschutz/">Datenschutzerklärung</a>. If the versions differ, the German version prevails.</p>
+
+    <h2 id="controller">1. Controller</h2>
+    <p><mark class="todo">[First and last name]</mark><br><mark class="todo">[Street address for legal service]</mark><br><mark class="todo">[Postcode and city, Germany]</mark><br>Email: <mark class="todo">[Contact email address]</mark></p>
+    <p>lifeplanner is a private, non-commercial project of an individual. No data protection officer has been appointed. <mark class="todo">[Confirm that no appointment is required]</mark></p>
+
+    <h2 id="overview">2. Overview</h2>
+    <ul>
+      <li>The app is <strong>fully usable locally without an account</strong>. In that case no content is sent to the lifeplanner server.</li>
+      <li>With a <strong>personally created account</strong>, your entries are synchronized with the lifeplanner server over HTTPS. They are stored there <strong>without end-to-end encryption</strong>. As server operator, the controller can technically access the content.</li>
+      <li>The app contains <strong>no advertising</strong> and <strong>no third-party analytics, tracking or crash reporting libraries</strong>. Crash reports and feedback you send through TestFlight are processed by Apple (see section 9).</li>
+      <li>Accounts are created individually by the controller only. There is no public sign-up.</li>
+    </ul>
+
+    <h2 id="local">3. Data on your device</h2>
+    <p>The app stores the following data in its protected app container on your iPhone or Mac:</p>
+    <ul>
+      <li>your entries: tasks, routines and weekly goals with schedules, completions, subtasks and pauses, reminders, notes, categories and quick memos,</li>
+      <li>settings such as appearance and an optional name for the greeting (this name stays on the device),</li>
+      <li>technical sync data such as the link to server and account, sync positions and set-aside conflict versions,</li>
+      <li>a local backup copy of the database created before the first synchronization,</li>
+      <li>when signed in, a session token in the Apple keychain. The app does not store your password. The item is not synchronized through iCloud Keychain.</li>
+    </ul>
+    <p>This storage is strictly necessary for the functions you request (Section 25 (2) no. 2 TDDDG). The data remains until you delete it in the app or remove the app. On iPhone, deleting the app removes its data. On Mac, the data remains in <code>~/Library/Containers/com.boeh.lifeplanner</code> after removing the app until you delete that folder. Local backup copies are not deleted automatically. They are stored in the same container.</p>
+
+    <h2 id="account">4. User account</h2>
+    <p>For synchronization, the controller creates an account on request. The server processes:</p>
+    <ul>
+      <li>email address (sign-in name),</li>
+      <li>password, stored only as a cryptographic hash, never in plain text,</li>
+      <li>optionally a display name, if set during setup,</li>
+      <li>an internal account ID and the times of creation and last change.</li>
+    </ul>
+    <p>To set up the account, you provide your email address to the controller, for example by email or in person. The initial password should be handed over securely <mark class="todo">[define password hand-over procedure]</mark>.</p>
+
+    <h2 id="sync">5. Synchronization</h2>
+    <p>Once you are signed in and sync is set up, the app sends the content of all entries listed in section 3 to the lifeplanner server and downloads changes from other devices of the same account. Technical data per entry is transferred as well, such as a random identifier, modification times and deletion markers. While the app is open, it keeps an encrypted connection to the server that only carries notices about changes.</p>
+    <p><strong>Deleted entries:</strong> So that other devices can apply a deletion, a deleted entry remains on the server as a deletion marker. This marker currently still contains the entry's last content. It is removed permanently only when the account is deleted or on separate request (see section 12).</p>
+    <p>On the server, each account can only access its own entries. Other users have no access to them.</p>
+
+    <h2 id="server">6. Server, hosting and logs</h2>
+    <p>The lifeplanner server (PocketBase behind a Caddy web server) runs on a virtual server of <mark class="todo">[Contabo GmbH – confirm legal name and address from the contract]</mark>. Data centre location: <mark class="todo">[data centre location from the Contabo customer account]</mark>. The hosting provider processes the data as a processor <mark class="todo">[status of the Art. 28 GDPR data processing agreement with Contabo]</mark>.</p>
+    <p>Accessing the server creates the following logs:</p>
+    <ul>
+      <li><strong>Server request logs:</strong> time, requested address, method, status code, duration and the app/system version identifier (user agent). IP addresses and account IDs are <strong>not</strong> stored. Automatically deleted after 7 days.</li>
+      <li><strong>Web server (Caddy) logs:</strong> technical operating and error events. They may contain the IP address of the accessing device. They are rotated by size. A fixed maximum retention period has not yet been set <mark class="todo">[define retention or disable IP logging]</mark>.</li>
+      <li><strong>Abuse protection:</strong> To limit requests, the server keeps IP addresses briefly in memory without storing them permanently.</li>
+    </ul>
+    <p>The connection is TLS-encrypted with a certificate from Let's Encrypt. No user data is sent to Let's Encrypt.</p>
+
+    <h2 id="backups">7. Backups</h2>
+    <p>To protect against data loss, the controller creates backups of the entire server database. They contain the accounts and entries of all users. Backups are stored access-protected on the same server and as a copy on a private computer of the controller <mark class="todo">[confirm encryption of the private copy]</mark>. Deleted data remains in older backups until they are deleted. Retention: <mark class="todo">[define backup retention, e.g. 30 days]</mark>.</p>
+
+    <h2 id="notifications">8. Notifications</h2>
+    <p>Reminders are shown as local notifications by your device's operating system after you allow them. There are no server push notifications. The app sends no data to the lifeplanner server or to Apple for this. Depending on your device settings, entry titles may be visible on the lock screen.</p>
+
+    <h2 id="testflight">9. Apple TestFlight</h2>
+    <p>The beta is distributed through Apple TestFlight. The controller invites you with your email address in App Store Connect. Within TestFlight, Apple provides the controller with, among other things: name and email address from the invitation, invitation and installation status, installed build, device model and OS version, number of sessions, crash reports, and feedback and screenshots that you actively send through TestFlight. Apple also processes this data under its own responsibility. The <a href="https://www.apple.com/legal/privacy/en-ww/" rel="noreferrer">Apple Privacy Policy</a> and the <a href="https://www.apple.com/legal/internet-services/itunes/testflight/sren/terms.html" rel="noreferrer">TestFlight terms</a> apply. You can leave the beta at any time in the TestFlight app.</p>
+
+    <h2 id="website">10. This website</h2>
+    <p>This website is served via GitHub Pages by GitHub, Inc. (USA). When you visit it, GitHub processes technically necessary connection data such as your IP address to deliver and secure the site (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub privacy statement</a>). The site itself sets no cookies, loads no fonts or content from third parties and uses no analytics. <mark class="todo">[verify legal basis for the US transfer, e.g. EU-U.S. Data Privacy Framework]</mark></p>
+
+    <h2 id="contact">11. Contact and support</h2>
+    <p>If you contact the controller by email, your email address and message are processed to handle your request. Retention: <mark class="todo">[define retention for support emails]</mark>.</p>
+
+    <h2 id="legal-bases">12. Purposes, legal bases and retention</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Processing</th><th>Legal basis</th><th>Retention</th></tr></thead>
+        <tbody>
+          <tr><td>Account and synchronization of your entries</td><td>Art. 6 (1) (b) GDPR (terms of use) <mark class="todo">[legal confirmation]</mark></td><td>until the account is deleted</td></tr>
+          <tr><td>Deletion markers of deleted entries</td><td>Art. 6 (1) (b) GDPR</td><td>until the account is deleted or on request</td></tr>
+          <tr><td>Server request logs</td><td>Art. 6 (1) (f) GDPR, legitimate interest in secure and stable operation</td><td>7 days</td></tr>
+          <tr><td>Web server logs with IP addresses</td><td>Art. 6 (1) (f) GDPR, security and troubleshooting</td><td><mark class="todo">[define]</mark></td></tr>
+          <tr><td>Backups</td><td>Art. 6 (1) (f) GDPR, protection against data loss</td><td><mark class="todo">[define]</mark></td></tr>
+          <tr><td>TestFlight invitation and management</td><td>Art. 6 (1) (b) GDPR <mark class="todo">[legal confirmation]</mark></td><td>until your beta participation ends</td></tr>
+          <tr><td>Support requests</td><td>Art. 6 (1) (b) or (f) GDPR</td><td><mark class="todo">[define]</mark></td></tr>
+          <tr><td>Storage on your device</td><td>Section 25 (2) no. 2 TDDDG</td><td>until you delete it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>No consent is requested for any of this processing. Providing your data is voluntary. Without an account the app is fully usable locally, only synchronization is unavailable. There is no automated decision-making or profiling within the meaning of Art. 22 GDPR.</p>
+
+    <h2 id="sensitive">13. Sensitive content</h2>
+    <p>Notes, tasks and reminders are free text. The app does not ask for special categories of personal data such as health data. If you enter and synchronize such content yourself, it is stored on the server like every other entry and is not end-to-end encrypted there. Please consider keeping very sensitive information local without an account. <mark class="todo">[legal assessment under Art. 9 GDPR]</mark></p>
+
+    <h2 id="recipients">14. Recipients and third countries</h2>
+    <ul>
+      <li>The server's hosting provider as processor (section 6).</li>
+      <li>Apple within TestFlight (section 9). Apple may also process data in the USA.</li>
+      <li>GitHub for this website (section 10), based in the USA.</li>
+    </ul>
+    <p>Your data is not sold and not shared for advertising. Beyond this, the controller only discloses data where legally required. <mark class="todo">[verify and name safeguards for third-country transfers]</mark></p>
+
+    <h2 id="security">15. Security</h2>
+    <p>Technical measures include TLS-encrypted transfer, password hashing, access rules so that each account can only read and write its own entries, rate limiting, a narrowly scoped firewall opening, no publicly reachable administration interface, and session storage in the Apple keychain. Content on the server is not end-to-end encrypted. No system can guarantee absolute security.</p>
+
+    <h2 id="rights">16. Your rights</h2>
+    <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). On request you receive a copy of your data as a machine-readable JSON file. See <a href="../../en/account-deletion/">account deletion</a> for how to have your account deleted. Send requests to the contact address in section 1. They are usually answered within one month (Art. 12 (3) GDPR).</p>
+    <p>You may also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), in particular in the member state of your residence. The authority competent for the controller is <mark class="todo">[competent German state data protection authority]</mark>.</p>
+
+    <h2 id="changes">17. Changes</h2>
+    <p>This policy is updated when the app, the server or the law changes. Beta participants are informed of material changes in advance <mark class="todo">[define notification channel]</mark>.</p>
+  </main>
+  <footer class="site">
+    <div class="inner">
+      <nav aria-label="Legal">
+        <ul>
+        <li><a href="../../en/privacy/">Privacy</a></li>
+        <li><a href="../../en/account-deletion/">Account deletion</a></li>
+        <li><a href="../../en/support/">Support</a></li>
+        <li><a href="../../impressum/">Legal notice (German)</a></li>
+        <li><a href="../../index.html">Deutsch</a></li>
+        </ul>
+      </nav>
+      <p>This website sets no cookies, loads no external content and uses no analytics. See the privacy policy for hosting details.</p>
+      <p>Last updated: December 3, 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
