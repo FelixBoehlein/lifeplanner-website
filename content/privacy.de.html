@@ -10,13 +10,14 @@
     <p>Die App speichert Einträge (Aufgaben, Routinen, Erinnerungen, Notizen, Kategorien, Merkzettel), Einstellungen und technische Sync-Daten im geschützten App-Container. Bei Anmeldung liegt ein Sitzungsschlüssel im Apple-Schlüsselbund, nur auf diesem Gerät und ohne iCloud-Synchronisierung. Das Passwort wird nicht gespeichert. Ohne Konto ist die App vollständig lokal nutzbar.</p>
 
     <h2 id="konto">3. Konto und Synchronisierung</h2>
-    <p>Konten werden nur persönlich eingerichtet. Gespeichert werden E-Mail-Adresse, ein Passwort-Hash, optional ein Anzeigename sowie die synchronisierten Einträge. Die Übertragung ist TLS-verschlüsselt; auf dem Server liegen die Einträge <strong>nicht Ende-zu-Ende-verschlüsselt</strong>. Jedes Konto sieht nur die eigenen Einträge.</p>
+    <p>Konten werden nur persönlich eingerichtet. Gespeichert werden E-Mail-Adresse, ein Passwort-Hash, optional ein Anzeigename sowie die synchronisierten Einträge. Die Übertragung ist TLS-verschlüsselt; auf dem Server liegen die Einträge <strong>nicht Ende-zu-Ende-verschlüsselt</strong>. Private Einträge sieht nur das eigene Konto.</p>
+    <p><strong>Gemeinsame Bereiche:</strong> Wer eingeladen wird, erhält erst Zugriff, wenn er die Einladung selbst annimmt. Einträge in einem gemeinsamen Bereich können alle Mitglieder sehen, ändern und löschen. Erinnerungen und individueller Fortschritt bleiben auch dort persönlich. Für Einladungen und Mitgliedschaften speichert der Server den Bereichsnamen, die Konto-IDs der Beteiligten und die angegebenen Anzeigenamen. Endet eine Mitgliedschaft, entfernt die App den Bereich beim nächsten Abgleich vom betroffenen Gerät.</p>
     <p>Gelöschte Einträge bleiben als technische Löschmarkierung erhalten, damit andere Geräte die Löschung übernehmen. Ihre Texte (Titel, Inhalt, Beschreibung) werden täglich entfernt.</p>
 
     <h2 id="server">4. Server, Protokolle und Sicherungen</h2>
     <p>Der Server läuft auf einem gemieteten virtuellen Server der Contabo GmbH in einem Rechenzentrum in der EU.</p>
     <ul>
-      <li>Anfrageprotokolle enthalten Zeit, aufgerufene Adresse (URL), Statuscode und App-Version, aber keine IP-Adressen und keine Konto-IDs. Löschung nach 7 Tagen.</li>
+      <li>Anfrageprotokolle enthalten Zeit, aufgerufene Adresse (URL), Statuscode und App-Version, aber keine IP-Adressen. Die Adresse kann Konto- und Bereichs-IDs enthalten. Löschung nach 7 Tagen.</li>
       <li>Betriebs- und Fehlerprotokolle des Webservers enthalten keine IP-Adressen. Zur Begrenzung von Anfragen werden IP-Adressen nur kurz im Arbeitsspeicher gehalten.</li>
       <li>Sicherungen der Serverdatenbank sind verschlüsselt und werden nach 30 Tagen gelöscht.</li>
     </ul>
@@ -28,4 +29,4 @@
     <p>Die Seite wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. GitHub verarbeitet dabei technisch notwendige Verbindungsdaten wie die IP-Adresse (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Datenschutzerklärung von GitHub</a>). Die Seite selbst setzt keine Cookies und verwendet keine Analyse-Werkzeuge.</p>
 
     <h2 id="rechte">7. Deine Rechte</h2>
-    <p>Du kannst jederzeit Auskunft, eine Kopie deiner Daten (JSON), Berichtigung oder die vollständige Löschung deines Kontos einschließlich aller Einträge verlangen; eine formlose E-Mail an die oben genannte Adresse genügt. Nach der Kontolöschung verschwinden die Daten spätestens mit Ablauf der 30-tägigen Sicherungsfrist auch aus den Sicherungen. Du hast außerdem das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
+    <p>Du kannst jederzeit Auskunft, eine Kopie deiner Daten (JSON), Berichtigung oder die Löschung deines Kontos verlangen; eine formlose E-Mail an die oben genannte Adresse genügt. Dabei werden deine privaten Einträge, deine Erinnerungen und dein persönlicher Fortschritt gelöscht. Einträge in gemeinsamen Bereichen mit weiteren Mitgliedern bleiben für diese erhalten, ohne Verweis auf dein Konto; ein von dir angelegter Bereich geht an das Mitglied über, das am längsten dabei ist. Bereiche ohne weitere Mitglieder werden samt Inhalt gelöscht. Nach der Kontolöschung verschwinden die Daten spätestens mit Ablauf der 30-tägigen Sicherungsfrist auch aus den Sicherungen. Du hast außerdem das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
