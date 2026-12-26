@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content'
 # Keep True until the owner approved the texts and personal details.
 DRAFT = False
-UPDATED = '23. Dezember 2026'
-UPDATED_EN = 'December 23, 2026'
+UPDATED = '26. Dezember 2026'
+UPDATED_EN = 'December 26, 2026'
 
 # (output path, content fragment, title, language, navigation key)
 PAGES = [
